@@ -1,0 +1,246 @@
+/* basic setup */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: rgb(0, 0, 0);
+    color: hsl(0, 0%, 100%);
+    font-family: arial, sans-serif;
+    line-height: 1.6;
+}
+
+/* top navigation */
+.topnav {
+    background: rgb(0, 0, 0);
+    border-bottom: 1px solid hsl(0, 0%, 15%);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    padding: 12px 0;
+}
+
+.navinside {
+    max-width: 935px;
+    margin: 0 auto;
+    padding: 0 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.appname {
+    font-size: 24px;
+    font-weight: bold;
+    color: hsl(0, 0%, 100%);
+    text-decoration: none;
+}
+
+.menuicons {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+}
+
+.menuicon {
+    color: hsl(0, 0%, 100%);
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+}
+
+.icon {
+    width: 24px;
+    height: 24px;
+    fill: currentColor;
+}
+
+.menuicon:hover {
+    opacity: 0.7;
+}
+
+.myface {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.exitform {
+    display: inline;
+}
+
+.exitbtn {
+    background: rgb(237, 73, 86);
+    color: hsl(0, 0%, 100%);
+    border: none;
+    padding: 8px 16px;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.exitbtn:hover {
+    background: rgb(220, 53, 69);
+}
+
+/* message alert */
+.alertbox {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    padding: 12px 20px;
+    border-radius: 8px;
+    font-weight: 500;
+    z-index: 1000;
+}
+
+.alertbox.good {
+    background: rgb(0, 149, 246);
+}
+
+.alertbox.bad {
+    background: rgb(237, 73, 86);
+}
+
+/* profile page */
+.profilepage {
+    padding: 30px 20px;
+}
+
+.profiletop {
+    display: flex;
+    gap: 30px;
+    border-bottom: 1px solid hsl(0, 0%, 15%);
+    margin-bottom: 44px;
+}
+
+.profilepic {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    background: rgb(51, 51, 51);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.profilepic .icon.big {
+    width: 60px;
+    height: 60px;
+}
+
+.profiledetails {
+    flex: 1;
+}
+
+.profilenumbers {
+    display: flex;
+    gap: 40px;
+    margin-bottom: 20px;
+}
+
+.numberitem {
+    text-align: center;
+}
+
+.number {
+    font-weight: 600;
+    font-size: 18px;
+}
+
+.numbertext {
+    color: hsl(0, 0%, 65%);
+    font-size: 14px;
+}
+
+.profileinfo {
+    margin-bottom: 20px;
+}
+
+.realname {
+    font-weight: 600;
+    font-size: 18px;
+    margin-bottom: 4px;
+}
+
+.biotext {
+    line-height: 1.4;
+}
+
+/* buttons */
+.uploadbtn,
+.followbtn {
+    padding: 8px 16px;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    font-size: 14px;
+    border: none;
+    text-decoration: none;
+    display: inline-block;
+    text-align: center;
+}
+
+.uploadbtn {
+    background: rgb(38, 38, 38);
+    color: hsl(0, 0%, 100%);
+}
+
+.uploadbtn:hover {
+    background: rgb(54, 54, 54);
+}
+
+.followbtn {
+    background: rgb(0, 149, 246);
+    color: hsl(0, 0%, 100%);
+}
+
+.followbtn:hover {
+    background: rgb(0, 129, 214);
+}
+
+.followbtn.following {
+    background: rgb(38, 38, 38);
+    color: hsl(0, 0%, 100%);
+}
+
+/* posts grid */
+.postsgrid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 4px;
+}
+
+.postimage {
+    width: 100%;
+    height: 309px;
+    object-fit: cover;
+    cursor: pointer;
+    background: rgb(38, 38, 38);
+}
+
+.postimage:hover {
+    opacity: 0.8;
+}
+
+/* empty state */
+.noposts {
+    text-align: center;
+    padding: 60px 20px;
+    color: hsl(0, 0%, 56%);
+}
+
+.nocamera {
+    margin-bottom: 16px;
+    opacity: 0.5;
+}
+
+.nocamera .icon.big {
+    width: 48px;
+    height: 48px;
+}

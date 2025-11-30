@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign up • Instagram</title>
+    <link rel="stylesheet" href="/css/signup.css">
+</head>
+<body>
+    <div class="pagebox">
+        <div class="signupbox">
+            <h1 class="appname">instagram</h1>
+
+            <% if(error){ %>
+                <div class="message error"><%= error %></div>
+            <% } %>
+
+            <form class="signupform" action="/auth/register" method="POST">
+                <input type="text" name="fullName" class="inputfield" placeholder="full name"
+                    value="<%= formData && formData.fullName || '' %>" required>
+
+                <input type="text" name="username" class="inputfield" placeholder="username"
+                    value="<%= formData && formData.username || '' %>" required>
+
+                <input type="email" name="email" class="inputfield" placeholder="email"
+                    value="<%= formData && formData.email || '' %>" required>
+
+                <input type="password" name="password" class="inputfield" placeholder="password"
+                    required minlength="6">
+                <div class="passwordinfo">must be at least 6 characters</div>
+
+                <button type="submit" class="submitbtn">sign up</button>
+            </form>
+
+            <p class="bottomtext">
+                have an account? <a href="/auth/login" class="linktext">log in</a>
+            </p>
+        </div>
+    </div>
+
+    <script src="/js/signup.js"></script>
+</body>
+</html>

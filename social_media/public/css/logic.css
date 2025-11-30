@@ -1,0 +1,95 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: black;
+    color: white;
+    font-family: arial, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+.pagebox {
+    width: 100%;
+    max-width: 350px;
+    padding: 20px;
+}
+
+.loginbox {
+    border: 1px solid rgb(39, 39, 39);
+    padding: 38px;
+    background: black;
+    border-radius: 7px;
+    text-align: center;
+}
+
+.appname {
+    font-size: 30px;
+    margin-bottom: 22px;
+    font-family: "instagram sans", sans-serif;
+}
+
+.inputfield {
+    width: 100%;
+    padding: 11px;
+    background: black;
+    border: 1px solid rgb(44, 44, 44);
+    border-radius: 4px;
+    color: white;
+    font-size: 14px;
+    margin-bottom: 15px;
+}
+
+.inputfield:focus {
+    outline: none;
+    border-color: rgb(153, 153, 153);
+}
+
+.submitbtn {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 7px;
+    background: rgb(0, 149, 246);
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+    font-size: 14px;
+    margin-top: 7px;
+}
+
+.submitbtn:hover {
+    background: rgb(0, 128, 209);
+}
+
+.bottomtext {
+    margin-top: 18px;
+    font-size: 14px;
+    color: rgb(156, 156, 156);
+}
+
+.linktext {
+    color: rgb(0, 149, 246);
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.message {
+    padding: 11px;
+    border-radius: 5px;
+    margin-bottom: 13px;
+    font-size: 14px;
+}
+
+.error {
+    background: rgb(237, 73, 86);
+}
+
+.success {
+    background: rgb(0, 149, 246);
+}

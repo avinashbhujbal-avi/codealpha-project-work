@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>login • instagram</title>
+    <link rel="stylesheet" href="/css/logic.css">
+</head>
+<body>
+    <div class="pagebox">
+        <div class="loginbox">
+            <h1 class="appname">instagram</h1>
+
+            <% if(error){ %>
+                <div class="message error"><%= error %></div>
+            <% } %>
+
+            <% if(message){ %>
+                <div class="message success"><%= message.text %></div>
+            <% } %>
+
+            <form class="loginform" action="/auth/login" method="POST">
+                <input type="email" name="email" class="inputfield" placeholder="email"
+                    value="<%= formData && formData.email || '' %>" required>
+
+                <input type="password" name="password" class="inputfield" placeholder="password" required>
+
+                <button type="submit" class="submitbtn">login</button>
+            </form>
+
+            <p class="bottomtext">
+                no account? <a href="/auth/signup" class="linktext">sign up</a>
+            </p>
+        </div>
+    </div>
+
+    <script src="/js/login.js"></script>
+</body>
+</html>

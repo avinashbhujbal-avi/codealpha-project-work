@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Instagram</title>
+    <link rel="stylesheet" href="/css/home.css">
+</head>
+<body>
+    <!-- nav -->
+    <div class="topnav">
+        <div class="navinside">
+            <a href="/" class="appname">Instagram</a>
+            
+            <div class="menuicons">
+                <a href="/" class="menuicon">
+                    <img src="/images/homeicon.svg" alt="" style=" width: 25px; height: 25px;">
+                </a>
+                <a href="/posts/upload" class="menuicon">
+                    <img src="/images/plus.svg" alt="" style=" width: 25px; height: 25px;">
+                    
+                </a>
+                <a href="/users/search" class="menuicon">
+                    <img src="/images/searchicon.svg" alt="" style=" width: 25px; height: 25px;">
+                    
+                </a>
+                <a href="/users/<%= currentUser.username %>" class="menuicon">
+                    <div class="myface">
+                    <img src="/images/profile.svg" alt="" style=" width: 25px; height: 25px;">
+                        
+                    </div>
+                </a>
+                <form action="/auth/logout" method="GET" class="exitform">
+                    <button type="submit" class="exitbtn">Logout</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- message -->
+    <% if (message) { %>
+    <div class="alertbox <%= message.type %>" id="alertbox">
+        <%= message.text %>
+    </div>
+    <% } %>
+
+    
+    <div class="feed">
+        <% if (posts && posts.length > 0) { %>
+            <% posts.forEach(post => { %>
+                <div class="postcard" id="post<%= post._id %>">
+                    <div class="posthead">
+                        <a href="/users/<%= post.author.username %>">
+                            <div class="facepic">
+                               <img src="/images/profile.svg" alt="" class="width:10px;height:10px">
+                            </div>
+                        </a>
+                        <a href="/users/<%= post.author.username %>" class="handlename">
+                            <%= post.author.username %>
+                        </a>
+                    </div>
+
+                    <img src="<%= post.image %>" alt="Post photo" class="postpic">
+
+                    <div class="posttools">
+                        <button class="toolbtn <%= post.likes && post.likes.includes(currentUser.id) ? 'hearted' : '' %>" 
+                                onclick="heartpost('<%= post._id %>', this)">
+                                <!--direct copy svg for this it have problem here-->
+                            <svg class="icon" viewBox="0 0 24 24">
+                                <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                            </svg>
+                        </button>
+                        <button class="toolbtn" onclick="opencomment('<%= post._id %>')">
+                           <img src="/images/message-2.svg" alt="" style="width: 25px; height: 25px">
+                        </button>
+                    </div>
+
+                    <div class="heartcount" id="hearts<%= post._id %>">
+                        <%= post.likes ? post.likes.length : 0 %> likes
+                    </div>
+
+                    <% if (post.caption) { %>
+                        <div class="postwords">
+                            <span class="wordsname"><%= post.author.username %></span>
+                            <%= post.caption %>
+                        </div>
+                    <% } %>
+
+                    
+                    <% if (post.comments && post.comments.length > 0) { %>
+                        <div class="thoughts">
+                            <% post.comments.forEach(comment => { %>
+                                <div class="thoughtline">
+                                    <span class="thoughtname"><%= comment.user.username %></span>
+                                    <%= comment.text %>
+                                </div>
+                            <% }) %>
+                        </div>
+                    <% } %>
+
+                    <div class="postwhen">
+                        <%= new Date(post.createdAt).toLocaleDateString('en-US', { 
+                            year: 'numeric', 
+                            month: 'long', 
+                            day: 'numeric' 
+                        }) %>
+                    </div>
+
+                    
+                    <div class="replybox">
+                        <input type="text" 
+                               id="reply<%= post._id %>" 
+                               placeholder="Add your thought..." 
+                               class="replyinput"
+                               onkeypress="if(event.key === 'Enter') sendreply('<%= post._id %>')">
+                    </div>
+                </div>
+            <% }) %>
+        <% } else { %>
+            <div class="nopostsyet">
+                <div class="nocamera">
+                    <svg class="icon big" viewBox="0 0 24 24">
+                        <path d="M12 12.5c1.38 0 2.5-1.12 2.5-2.5s-1.12-2.5-2.5-2.5-2.5 1.12-2.5 2.5 1.12 2.5 2.5 2.5zm0-6c1.93 0 3.5 1.57 3.5 3.5S13.93 13.5 12 13.5 8.5 11.93 8.5 10s1.57-3.5 3.5-3.5zM12 15c-3.31 0-6 2.69-6 6h12c0-3.31-2.69-6-6-6z"/>
+                    </svg>
+                </div>
+                <h3>Nothing to see here</h3>
+                <p>Find some friends or share your first moment!</p>
+                <a href="/posts/upload" class="firstpost">
+                    Share your first photo
+                </a>
+            </div>
+        <% } %>
+    </div>
+
+    <script src="/js/home.js"></script>
+</body>
+</html>

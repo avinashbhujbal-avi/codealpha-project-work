@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create New Post • Instagram</title>
+    <link rel="stylesheet" href="/css/upload.css">
+</head>
+<body>
+    <!-- top bar -->
+    <div class="topnav">
+        <div class="navinside">
+            <a href="/" class="appname">Instagram</a>
+            
+            <div class="menuicons">
+                <a href="/" class="menuicon">
+                    <img src="/images/homeicon.svg" alt="" style=" width: 25px; height: 25px;">
+                </a>
+                <a href="/posts/upload" class="menuicon">
+                    <img src="/images/plus.svg" alt="" style=" width: 25px; height: 25px;">
+                    
+                </a>
+                <a href="/users/search" class="menuicon">
+                    <img src="/images/searchicon.svg" alt="" style=" width: 25px; height: 25px;">
+                    
+                </a>
+                <a href="/users/<%= currentUser.username %>" class="menuicon">
+                    <div class="myface">
+                    <img src="/images/profile.svg" alt="" style=" width: 25px; height: 25px;">
+                        
+                    </div>
+                </a>
+                <form action="/auth/logout" method="GET" class="exitform">
+                    <button type="submit" class="exitbtn">Logout</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    
+    <div class="uploadpage">
+        <div class="uploadbox">
+            <div class="uploadicon">
+                <img src="/images/photo-up.svg" alt="send image" style="width: 40px;height: 40px;">
+            </div>
+            <div class="uploadtext">Add your photo</div>
+
+            <% if (error) { %>
+                <div class="errormsg"><%= error %></div>
+            <% } %>
+
+            <form action="/posts/upload" method="POST" enctype="multipart/form-data" id="uploadform">
+                <input type="file" name="image" class="fileinput" id="fileinput" accept="image/*" required>
+                <label for="fileinput" class="filelabel">Pick a photo</label>
+
+                <div class="previewbox" id="previewbox">
+                    <img src="" alt="Photo preview" class="previewimg" id="previewimg">
+                </div>
+
+                <textarea name="caption" class="captionbox" id="captionbox" placeholder="Write something about your photo..."></textarea>
+
+                <button type="submit" class="sharebtn submitbtn" id="submitbtn">Share Post</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="/js/upload.js"></script>
+</body>
+</html>

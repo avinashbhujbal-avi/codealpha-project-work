@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Search • Instagram</title>
+    <link rel="stylesheet" href="/css/search.css">
+</head>
+<body>
+    <!-- top bar -->
+  <div class="topnav">
+        <div class="navinside">
+            <a href="/" class="appname">Instagram</a>
+            
+            <div class="menuicons">
+                <a href="/" class="menuicon">
+                    <img src="/images/homeicon.svg" alt="" style=" width: 25px; height: 25px;">
+                </a>
+                <a href="/posts/upload" class="menuicon">
+                    <img src="/images/plus.svg" alt="" style=" width: 25px; height: 25px;">
+                    
+                </a>
+                <a href="/users/search" class="menuicon">
+                    <img src="/images/searchicon.svg" alt="" style=" width: 25px; height: 25px;">
+                    
+                </a>
+                <a href="/users/<%= currentUser.username %>" class="menuicon">
+                    <div class="myface">
+                    <img src="/images/profile.svg" alt="" style=" width: 25px; height: 25px;">
+                        
+                    </div>
+                </a>
+                <form action="/auth/logout" method="GET" class="exitform">
+                    <button type="submit" class="exitbtn">Logout</button>
+                </form>
+            </div>
+        </div>
+    </div>
+    <!-- search page -->
+    <div class="searchpage">
+        <div class="searchtop">
+            <input type="text" 
+                   class="searchinput" 
+                   placeholder="Find users..." 
+                   value="<%= searchQuery || '' %>"
+                   id="searchinput"
+                   oninput="searchusers(this.value)">
+        </div>
+
+        <% if (message) { %>
+            <div class="searchmessage"><%= message %></div>
+        <% } %>
+
+        <div class="searchresults" id="searchresults">
+            <% if (users && users.length > 0) { %>
+                <% users.forEach(user => { %>
+                    <a href="/users/<%= user.username %>" class="useritem">
+                        <div class="userphoto">
+                          <img src="/images/profile.svg" alt="profile photo" style="width: 40px;height: 40px;">
+                        </div>
+                        <div class="userdetails">
+                            <div class="username"><%= user.username %></div>
+                            <div class="fullname"><%= user.fullName %></div>
+                        </div>
+                    </a>
+                <% }) %>
+            <% } else if (searchQuery) { %>
+                <div class="noresults">
+                    <div class="noresultsicon">
+                        <img src="/images/searchicon.svg" alt="search icon" style="width: 50px;height: 50px;">
+                    </div>
+                    <h3>No users found</h3>
+                    <p>Try another search</p>
+                </div>
+            <% } else { %>
+                <div class="noresults">
+                    <div class="noresultsicon">
+                         <img src="/images/searchicon.svg" alt="search icon" style="width: 50px;height: 50px;">
+                    </div>
+                    <h3>Search for users</h3>
+                    <p>Find people you know</p>
+                </div>
+            <% } %>
+        </div>
+    </div>
+
+    <script src="/js/search.js"></script>
+</body>
+</html>

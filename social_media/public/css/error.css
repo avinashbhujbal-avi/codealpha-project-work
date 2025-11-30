@@ -1,0 +1,63 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    background: black;
+    color: white;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.errorpage {
+    text-align: center;
+    max-width: 400px;
+}
+
+.erroricon {
+    margin-bottom: 20px;
+}
+
+.erroricon .icon.big {
+    width: 64px;
+    height: 64px;
+    fill: rgb(237, 73, 86);
+}
+
+.errortext {
+    font-size: 24px;
+    margin-bottom: 16px;
+    color: rgb(237, 73, 86);
+}
+
+.errordetails {
+    color: rgb(142, 142, 142);
+    margin-bottom: 30px;
+    line-height: 1.6;
+}
+
+.homebtn {
+    display: inline-block;
+    padding: 12px 24px;
+    background: rgb(0, 149, 246);
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: 600;
+}
+
+.homebtn:hover {
+    background: rgb(0, 129, 214);
+}
+
+.countdowntext {
+    margin-top: 10px;
+    color: rgb(142, 142, 142);
+    font-size: 14px;
+}

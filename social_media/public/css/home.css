@@ -1,0 +1,278 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    background: black;
+    color: white;
+    line-height: 1.6;
+}
+
+.pagewrap {
+    max-width: 935px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* top navigation */
+.topnav {
+    background: black;
+    border-bottom: 1px solid rgb(38, 38, 38);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    padding: 12px 0;
+}
+
+.navinside {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 935px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.appname {
+    font-size: 24px;
+    font-weight: bold;
+    color: white;
+    text-decoration: none;
+}
+
+.menuicons {
+    display: flex;
+    gap: 22px;
+    align-items: center;
+}
+
+.menuicon {
+    color: white;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+}
+
+.icon {
+    width: 24px;
+    height: 24px;
+    fill: currentColor;
+}
+
+.menuicon:hover {
+    opacity: 0.7;
+}
+
+.myface {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.exitform {
+    display: inline;
+}
+
+.exitbtn {
+    background: rgb(237, 73, 86);
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.exitbtn:hover {
+    background: rgb(220, 53, 69);
+}
+
+/* message alert */
+.alertbox {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    padding: 12px 20px;
+    border-radius: 8px;
+    font-weight: 500;
+    z-index: 1000;
+}
+
+.alertbox.good {
+    background: rgb(0, 149, 246);
+    color: white;
+}
+
+.alertbox.bad {
+    background: rgb(237, 73, 86);
+    color: white;
+}
+
+/* posts feed */
+.feed {
+    padding: 30px 0;
+}
+
+/* post card */
+.postcard {
+    background: black;
+    border: 1px solid rgb(38, 38, 38);
+    border-radius: 8px;
+    margin-bottom: 24px;
+    max-width: 614px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.posthead {
+    display: flex;
+    align-items: center;
+    padding: 14px 16px;
+    border-bottom: 1px solid rgb(38, 38, 38);
+}
+
+.facepic {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    margin-right: 12px;
+    background: rgb(51, 51, 51);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.facepic .icon {
+    width: 20px;
+    height: 20px;
+}
+
+.handlename {
+    font-weight: 600;
+    color: white;
+    text-decoration: none;
+}
+
+.handlename:hover {
+    text-decoration: underline;
+}
+
+.postpic {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* post tools */
+.posttools {
+    padding: 12px 16px;
+    display: flex;
+    gap: 16px;
+}
+
+.toolbtn {
+    background: none;
+    border: none;
+    color: white;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+}
+
+.toolbtn .icon {
+    width: 24px;
+    height: 24px;
+}
+
+.toolbtn:hover {
+    opacity: 0.7;
+}
+
+.toolbtn.hearted {
+    color: rgb(237, 73, 86);
+}
+
+.heartcount {
+    padding: 0 16px 8px;
+    font-weight: 600;
+}
+
+.postwords {
+    padding: 0 16px 12px;
+}
+
+.wordsname {
+    font-weight: 600;
+    margin-right: 4px;
+}
+
+.postwhen {
+    padding: 0 16px 16px;
+    color: rgb(142, 142, 142);
+    font-size: 12px;
+}
+
+/* reply box */
+.replybox {
+    padding: 0 16px 16px;
+}
+
+.replyinput {
+    width: 100%;
+    padding: 8px;
+    background: black;
+    border: 1px solid rgb(38, 38, 38);
+    border-radius: 4px;
+    color: white;
+}
+
+.replyinput:focus {
+    outline: none;
+    border-color: rgb(168, 168, 168);
+}
+
+.thoughts {
+    padding: 0 16px 16px;
+}
+
+.thoughtline {
+    margin-bottom: 8px;
+}
+
+.thoughtname {
+    font-weight: 600;
+    margin-right: 4px;
+}
+
+/* empty feed */
+.nopostsyet {
+    text-align: center;
+    padding: 60px 20px;
+    color: rgb(142, 142, 142);
+}
+
+.nocamera {
+    margin-bottom: 16px;
+    opacity: 0.5;
+}
+
+.nocamera .icon.big {
+    width: 48px;
+    height: 48px;
+}
+
+.firstpost {
+    color: rgb(0, 149, 246);
+    text-decoration: none;
+    font-weight: 600;
+    margin-top: 10px;
+    display: inline-block;
+}
